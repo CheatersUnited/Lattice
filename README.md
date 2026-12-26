@@ -2,6 +2,8 @@
 
 <h1 align="center">Lattice</h1>
 
+<p align="center"><strong>Power to the players. Credit to the creators.</strong></p>
+
 <p align="center">The website of Hexolium.</p>
 
 Lattice is developed by CheatersUnited. It presents [Hexolium](https://github.com/CheatersUnited/Hexolium), the free and open source trainer for singleplayer games.

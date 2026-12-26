@@ -31,6 +31,7 @@ useSeoMeta({
     <main><NuxtPage /></main>
     <footer>
       <div class="page">
+        <strong>Power to the players. Credit to the creators.</strong>
         <p>Hexolium is free software by CheatersUnited. It is not connected to the makers of the games shown here.</p>
         <button @click="toggle">{{ enabled ? "Turn off the smoke" : "Turn on the smoke" }}</button>
         <NuxtLink to="/review">For moderators</NuxtLink>
@@ -107,6 +108,16 @@ footer {
     align-items: center;
     gap: 12px 28px;
     padding-block: 26px;
+  }
+
+  strong {
+    flex: 1 0 100%;
+    width: fit-content;
+    background: $neon;
+    background-clip: text;
+    color: transparent;
+    font-size: 19px;
+    font-stretch: 118%;
   }
 
   p {
