@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const shownGames = 6;
 const { siteUrl } = useRuntimeConfig().public;
-const [{ data: catalog }, { data: release }] = await Promise.all([useFetch("/api/games"), useFetch("/api/release")]);
+const { data: catalog } = await useFetch("/api/games");
 const games = computed(() => (catalog.value?.games ?? []).filter((game) => game.verified).slice(0, shownGames));
 
 useSeoMeta({ ogTitle: "Hexolium - free game trainer and cheats for singleplayer games" });
@@ -25,7 +25,7 @@ useStructuredData(() => ({
       operatingSystem: "Windows, Linux",
       license: "https://www.gnu.org/licenses/gpl-3.0.html",
       offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
-      ...(release.value ? { softwareVersion: release.value.version, downloadUrl: `${siteUrl}/#download` } : {}),
+      downloadUrl: downloadAddress,
     },
   ],
 }));
@@ -87,7 +87,8 @@ useStructuredData(() => ({
     <section id="download" class="page part">
       <div class="panel download">
         <h2>Get Hexolium</h2>
-        <DownloadPanel :release="release ?? null" />
+        <p>For Windows there is a setup and a version without installation, for Linux there are packages for Ubuntu, Debian, Fedora and Arch Linux and an archive for other systems.</p>
+        <a class="primary" :href="downloadAddress">Download from GitHub</a>
       </div>
     </section>
   </div>
@@ -196,8 +197,9 @@ dd {
   }
 }
 
-.download h2 {
-  margin-bottom: 18px;
+.download p {
+  max-width: 60ch;
+  margin: 18px 0 24px;
 }
 
 @media (max-width: $narrow) {

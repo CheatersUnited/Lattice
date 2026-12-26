@@ -19,7 +19,6 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     nucleusUrl: "http://127.0.0.1:8080",
-    githubRepository: "CheatersUnited/Hexolium",
     public: { siteUrl: "http://127.0.0.1:3000" },
   },
   routeRules: {

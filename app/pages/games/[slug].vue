@@ -42,7 +42,7 @@ useStructuredData(() => ({
       <div class="page">
         <h1>{{ game.name }} <span class="topic">cheats</span></h1>
         <p>Open Hexolium and start the game. The cheats appear on their own.</p>
-        <NuxtLink class="primary" to="/#download">Get Hexolium</NuxtLink>
+        <a class="primary" :href="downloadAddress">Get Hexolium</a>
       </div>
     </header>
     <div class="page packs">

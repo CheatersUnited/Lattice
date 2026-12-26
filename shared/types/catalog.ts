@@ -56,20 +56,6 @@ export interface CreatorProfile {
   games: GameSummary[];
 }
 
-export interface Download {
-  system: "Windows" | "Linux";
-  label: string;
-  name: string;
-  address: string;
-  size: number;
-}
-
-export interface Release {
-  version: string;
-  publishedAt: string;
-  downloads: Download[];
-}
-
 export interface Account {
   name: string;
   moderator: boolean;

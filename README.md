@@ -6,10 +6,10 @@
 
 <p align="center">The website of Hexolium.</p>
 
-Lattice is developed by CheatersUnited. It presents [Hexolium](https://github.com/CheatersUnited/Hexolium), the free and open source trainer for singleplayer games.
+Lattice is developed by CheatersUnited. It presents [Hexolium](https://github.com/CheatersUnited/Hexolium), the free and open source trainer for singleplayer games, at [hexolium.xyz](https://hexolium.xyz).
 
 - Everyone can browse games, cheats and creators and find the donation links of a creator.
-- Downloads come from the latest GitHub release of Hexolium.
+- Download buttons lead to the latest GitHub release of Hexolium.
 - Moderators sign in at `/review` to verify or reject new cheats.
 
 ## Development
@@ -31,7 +31,6 @@ Lattice requires Node.js 24 and pnpm. The [Hexolium](https://github.com/Cheaters
 | --- | --- |
 | `NUXT_NUCLEUS_URL` | Address of [Nucleus](https://github.com/CheatersUnited/Nucleus). Browsers are sent there to sign in, so it has to be public. |
 | `NUXT_PUBLIC_SITE_URL` | Address of the website without a slash at the end |
-| `NUXT_GITHUB_REPOSITORY` | Repository with the releases |
 
 The variables are read when the website starts. `pnpm dev` also reads them from a `.env` file, see `.env.example`.
 

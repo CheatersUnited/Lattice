@@ -27,7 +27,7 @@ useSeoMeta({
         <NuxtLink class="brand" to="/"><img src="/icon.png" alt="" width="38" height="38" />Hexolium</NuxtLink>
         <NuxtLink to="/games">Games</NuxtLink>
         <a href="https://github.com/CheatersUnited">GitHub</a>
-        <NuxtLink class="primary" to="/#download">Download</NuxtLink>
+        <a class="primary" :href="downloadAddress">Download</a>
       </nav>
     </header>
     <main><NuxtPage /></main>

@@ -1,6 +1,5 @@
 import { expect, it } from "vitest";
 import type { CheatDefinition } from "../server/utils/definition";
-import { describeRelease } from "../server/utils/releases";
 import { describeVersion } from "../server/utils/review";
 
 const location = { signature: "8B 0D ?? ??" };
@@ -55,23 +54,5 @@ it("shows moderators every place a cheat changes", () => {
   expect(described.effects.map((effect) => [effect.name, effect.behavior, effect.replacement])).toEqual([
     ["Health", "Never below 50", ""],
     ["Armor", "Changes code", "EB 10"],
-  ]);
-});
-
-it("sorts release files by system", () => {
-  const names = ["checksums.txt", "x.pkg.tar.zst", "x.deb", "x.rpm", "x-linux-amd64.tar.gz", "manifest.json", "x-windows-amd64.zip", "x-windows-amd64-setup.exe"];
-  const release = describeRelease({
-    tag_name: "v0.1.0",
-    published_at: "",
-    assets: names.map((name) => ({ name, browser_download_url: name, size: 1 })),
-  });
-  expect(release.version).toBe("0.1.0");
-  expect(release.downloads.map((download) => [download.system, download.name])).toEqual([
-    ["Windows", "x-windows-amd64-setup.exe"],
-    ["Windows", "x-windows-amd64.zip"],
-    ["Linux", "x.deb"],
-    ["Linux", "x.rpm"],
-    ["Linux", "x.pkg.tar.zst"],
-    ["Linux", "x-linux-amd64.tar.gz"],
   ]);
 });
