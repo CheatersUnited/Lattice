@@ -18,6 +18,7 @@ export interface Pack {
   id: string;
   creator: Creator;
   included: boolean;
+  linuxOnly: boolean;
   verified: boolean;
   updatedAt: string | null;
   notes: string;

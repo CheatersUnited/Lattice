@@ -107,6 +107,7 @@ function createPack(pack: PublishedPack, providers: DonationProvider[]): Pack {
     id: pack.id,
     creator: { name: pack.creator.name, donations: createDonations(pack, providers) },
     included: pack.id.startsWith("included:"),
+    linuxOnly: !pack.definition.game.executable.toLowerCase().endsWith(".exe"),
     verified: pack.verified,
     updatedAt: pack.updatedAt,
     notes: pack.notes,

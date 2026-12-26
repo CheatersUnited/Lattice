@@ -44,6 +44,7 @@ useSeoMeta({
             <VerifiedMark v-if="pack.verified" />
           </h2>
           <p v-if="!pack.verified" class="warning">Not verified yet. Allow unverified cheats in the settings of Hexolium to use them.</p>
+          <p v-if="pack.linuxOnly" class="muted">Only for the native Linux version of the game.</p>
           <DonationLinks :creator="pack.creator" />
         </div>
         <div v-for="[category, cheats] in groupByCategory(pack.cheats)" :key="category" class="category">

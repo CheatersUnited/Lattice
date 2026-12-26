@@ -39,8 +39,8 @@ useSeoMeta({ ogTitle: "Hexolium - free cheats for singleplayer games" });
             <dd>Hexolium does not support multiplayer games and refuses to run when it detects an anti-cheat.</dd>
           </div>
           <div>
-            <dt>Linux through Proton</dt>
-            <dd>Windows games from Steam work with the same cheats on Linux. Native Linux games are not supported yet.</dd>
+            <dt>At home on Linux</dt>
+            <dd>Windows games in Proton use the same cheats as on Windows. Native Linux games from Steam are supported too.</dd>
           </div>
         </dl>
       </div>
