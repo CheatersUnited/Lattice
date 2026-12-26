@@ -46,7 +46,7 @@ it("describes places without a signature", () => {
 });
 
 it("sorts release files by system", () => {
-  const names = ["hexolium-windows.zip", "hexolium-linux.tar.gz", "hexolium-linux.tar.gz.sha256", "source.zip"];
+  const names = ["checksums.txt", "x.pkg.tar.zst", "x.deb", "x.rpm", "x-linux-amd64.tar.gz", "manifest.json", "x-windows-amd64.zip", "x-windows-amd64-setup.exe"];
   const release = describeRelease({
     tag_name: "v0.1.0",
     published_at: "",
@@ -54,7 +54,11 @@ it("sorts release files by system", () => {
   });
   expect(release.version).toBe("0.1.0");
   expect(release.downloads.map((download) => [download.system, download.name])).toEqual([
-    ["Windows", names[0]],
-    ["Linux", names[1]],
+    ["Windows", "x-windows-amd64-setup.exe"],
+    ["Windows", "x-windows-amd64.zip"],
+    ["Linux", "x.deb"],
+    ["Linux", "x.rpm"],
+    ["Linux", "x.pkg.tar.zst"],
+    ["Linux", "x-linux-amd64.tar.gz"],
   ]);
 });

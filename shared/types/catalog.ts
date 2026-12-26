@@ -58,6 +58,7 @@ export interface CreatorProfile {
 
 export interface Download {
   system: "Windows" | "Linux";
+  label: string;
   name: string;
   address: string;
   size: number;
