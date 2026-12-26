@@ -38,6 +38,13 @@ it("compares a version with the verified one", () => {
   expect(described.removed).toEqual(["gone"]);
 });
 
+it("describes places without a signature", () => {
+  const cheat = { id: "ammo", name: "Ammo", value: { location: { module: "engine.dll", sha256: "ab", offset: 4660 } } };
+  const game = { name: "Example", executable: "example.exe" };
+  const version = { id: "", packId: "", number: 1, creator: "", notes: "", createdAt: "", definition: { game, cheats: [cheat] } };
+  expect(describeVersion(version, []).cheats[0]).toMatchObject({ place: "engine.dll + 0x1234", fixed: true });
+});
+
 it("sorts release files by system", () => {
   const names = ["hexolium-windows.zip", "hexolium-linux.tar.gz", "hexolium-linux.tar.gz.sha256", "source.zip"];
   const release = describeRelease({

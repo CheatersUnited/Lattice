@@ -37,11 +37,12 @@ async function decide(decision: "approve" | "reject") {
         <h3>{{ cheat.name }} <span class="change" :class="cheat.change">{{ changes[cheat.change] }}</span></h3>
         <p class="muted">{{ cheat.category }}<template v-if="cheat.description">: {{ cheat.description }}</template></p>
         <p v-if="cheat.ownCode" class="warning">Writes its own code into the game. Check the new bytes.</p>
+        <p v-if="cheat.fixed" class="muted">Only works with one version of the game.</p>
         <details>
           <summary>{{ cheat.replacement ? "Code change" : "Location of the value" }}</summary>
           <dl>
-            <dt>Signature</dt>
-            <dd>{{ cheat.signature }}</dd>
+            <dt>{{ cheat.fixed ? "Fixed place" : "Signature" }}</dt>
+            <dd>{{ cheat.place }}</dd>
             <template v-if="cheat.replacement">
               <dt>Before</dt>
               <dd>{{ cheat.original }}</dd>

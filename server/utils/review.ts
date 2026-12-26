@@ -1,5 +1,5 @@
 import type { Change, PendingVersion, ReviewedCheat } from "#shared/types/catalog";
-import type { CheatDefinition, Definition, PublishedPack } from "./definition";
+import type { CheatDefinition, Definition, Location, PublishedPack } from "./definition";
 
 export interface SubmittedVersion {
   id: string;
@@ -40,11 +40,21 @@ function describeCheat(cheat: CheatDefinition, approved: CheatDefinition[]): Rev
     description: cheat.description ?? "",
     category: cheat.category || "General",
     change: compare(cheat, approved),
-    signature: location.module ? `${location.module}: ${location.signature}` : location.signature,
+    place: describePlace(location),
+    fixed: location.signature === undefined,
     original: cheat.patch?.original ?? "",
     replacement,
     ownCode: replacement !== "" && !emptyInstructions.test(replacement),
   };
+}
+
+function describePlace(location: Location): string {
+  const module = location.module || "Game";
+  if (location.signature === undefined) {
+    return `${module} + 0x${(location.offset ?? 0).toString(16).toUpperCase()}`;
+  }
+
+  return location.module ? `${module}: ${location.signature}` : location.signature;
 }
 
 function compare(cheat: CheatDefinition, approved: CheatDefinition[]): Change {

@@ -77,7 +77,8 @@ export type Change = "new" | "changed" | "same";
 
 export interface ReviewedCheat extends Cheat {
   change: Change;
-  signature: string;
+  place: string;
+  fixed: boolean;
   original: string;
   replacement: string;
   ownCode: boolean;

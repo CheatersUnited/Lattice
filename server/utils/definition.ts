@@ -1,6 +1,7 @@
 export interface Location {
   module?: string;
-  signature: string;
+  signature?: string;
+  sha256?: string;
   offset?: number;
 }
 
