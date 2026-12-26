@@ -9,7 +9,8 @@ if (error.value) {
 
 const profile = computed(() => data.value!);
 useSeoMeta({
-  title: () => profile.value.creator.name,
+  title: () => `Cheats by ${profile.value.creator.name}`,
+  robots: () => (profile.value.games.some((game) => game.verified) ? "index, follow" : "noindex"),
   ogTitle: () => `Free cheats by ${profile.value.creator.name}`,
   description: () => `Games with free cheats by ${profile.value.creator.name} for Hexolium.`,
 });

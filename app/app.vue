@@ -5,13 +5,15 @@ const route = useRoute();
 
 onMounted(restore);
 useHead({
-  titleTemplate: (title) => (title ? `${title} - Hexolium` : "Hexolium - free cheats for singleplayer games"),
+  titleTemplate: (title) => (title ? `${title} - Hexolium` : "Hexolium - free game trainer and cheats for singleplayer games"),
   link: [{ rel: "canonical", href: () => `${siteUrl}${route.path}` }],
 });
 useSeoMeta({
-  description: "Hexolium is a free and open source trainer for singleplayer games on Windows and Linux.",
+  description: "Hexolium is a free and open source game trainer for singleplayer games on Windows and Linux. No account and no premium version.",
   ogSiteName: "Hexolium",
   ogImage: `${siteUrl}/preview.png`,
+  ogType: "website",
+  ogUrl: () => `${siteUrl}${route.path}`,
   twitterCard: "summary_large_image",
 });
 </script>

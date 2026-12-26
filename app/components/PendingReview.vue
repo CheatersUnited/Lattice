@@ -38,16 +38,17 @@ async function decide(decision: "approve" | "reject") {
         <p class="muted">{{ cheat.category }}<template v-if="cheat.description">: {{ cheat.description }}</template></p>
         <p v-if="cheat.ownCode" class="warning">Writes its own code into the game. Check the new bytes.</p>
         <p v-if="cheat.fixed" class="muted">Only works with one version of the game.</p>
-        <details>
-          <summary>{{ cheat.replacement ? "Code change" : "Location of the value" }}</summary>
+        <p v-if="cheat.effects.length > 1">Changes {{ cheat.effects.length }} places.</p>
+        <details v-for="(effect, position) in cheat.effects" :key="position" :open="position > 0">
+          <summary>{{ effect.name }}: {{ effect.behavior }}</summary>
           <dl>
-            <dt>{{ cheat.fixed ? "Fixed place" : "Signature" }}</dt>
-            <dd>{{ cheat.place }}</dd>
-            <template v-if="cheat.replacement">
+            <dt>{{ effect.fixed ? "Fixed place" : "Signature" }}</dt>
+            <dd>{{ effect.place }}</dd>
+            <template v-if="effect.replacement">
               <dt>Before</dt>
-              <dd>{{ cheat.original }}</dd>
+              <dd>{{ effect.original }}</dd>
               <dt>After</dt>
-              <dd>{{ cheat.replacement }}</dd>
+              <dd>{{ effect.replacement }}</dd>
             </template>
           </dl>
         </details>

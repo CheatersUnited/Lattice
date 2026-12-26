@@ -23,9 +23,9 @@ watch([search, showUnverified], () => {
 });
 
 useSeoMeta({
-  title: "Games",
+  title: "Games with free cheats",
   ogTitle: "Games with free cheats",
-  description: "All singleplayer games with free cheats for Hexolium.",
+  description: "Find free cheats and trainers for your singleplayer games on Windows and Linux, checked by moderators.",
 });
 </script>
 

@@ -1,9 +1,34 @@
 <script setup lang="ts">
 const shownGames = 6;
+const { siteUrl } = useRuntimeConfig().public;
 const [{ data: catalog }, { data: release }] = await Promise.all([useFetch("/api/games"), useFetch("/api/release")]);
 const games = computed(() => (catalog.value?.games ?? []).filter((game) => game.verified).slice(0, shownGames));
 
-useSeoMeta({ ogTitle: "Hexolium - free cheats for singleplayer games" });
+useSeoMeta({ ogTitle: "Hexolium - free game trainer and cheats for singleplayer games" });
+useStructuredData(() => ({
+  "@graph": [
+    { "@type": "WebSite", name: "Hexolium", url: `${siteUrl}/` },
+    {
+      "@type": "Organization",
+      name: "CheatersUnited",
+      url: `${siteUrl}/`,
+      logo: `${siteUrl}/icon.png`,
+      sameAs: ["https://github.com/CheatersUnited"],
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "Hexolium",
+      url: `${siteUrl}/`,
+      image: `${siteUrl}/preview.png`,
+      description: "Free and open source game trainer for singleplayer games.",
+      applicationCategory: "GameApplication",
+      operatingSystem: "Windows, Linux",
+      license: "https://www.gnu.org/licenses/gpl-3.0.html",
+      offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+      ...(release.value ? { softwareVersion: release.value.version, downloadUrl: `${siteUrl}/#download` } : {}),
+    },
+  ],
+}));
 </script>
 
 <template>

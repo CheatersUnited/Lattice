@@ -42,7 +42,20 @@ it("describes places without a signature", () => {
   const cheat = { id: "ammo", name: "Ammo", value: { location: { module: "engine.dll", sha256: "ab", offset: 4660 } } };
   const game = { name: "Example", executable: "example.exe" };
   const version = { id: "", packId: "", number: 1, creator: "", notes: "", createdAt: "", definition: { game, cheats: [cheat] } };
-  expect(describeVersion(version, []).cheats[0]).toMatchObject({ place: "engine.dll + 0x1234", fixed: true });
+  expect(describeVersion(version, []).cheats[0]).toMatchObject({ fixed: true, effects: [{ place: "engine.dll + 0x1234" }] });
+});
+
+it("shows moderators every place a cheat changes", () => {
+  const hidden = { name: "Armor", patch: { location, original: "29 41", replacement: "EB 10" } };
+  const cheat = { id: "health", name: "Health", value: { location, mode: "atLeast", default: 50 }, additional: [hidden] };
+  const definition = { game: { name: "Example", executable: "example.exe" }, cheats: [cheat] };
+  const version = { id: "", packId: "", number: 1, creator: "", notes: "", createdAt: "", definition };
+  const described = describeVersion(version, []).cheats[0]!;
+  expect(described.ownCode).toBe(true);
+  expect(described.effects.map((effect) => [effect.name, effect.behavior, effect.replacement])).toEqual([
+    ["Health", "Never below 50", ""],
+    ["Armor", "Changes code", "EB 10"],
+  ]);
 });
 
 it("sorts release files by system", () => {

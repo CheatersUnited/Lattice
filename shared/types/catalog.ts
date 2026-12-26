@@ -79,6 +79,14 @@ export type Change = "new" | "changed" | "same";
 
 export interface ReviewedCheat extends Cheat {
   change: Change;
+  ownCode: boolean;
+  fixed: boolean;
+  effects: ReviewedEffect[];
+}
+
+export interface ReviewedEffect {
+  name: string;
+  behavior: string;
   place: string;
   fixed: boolean;
   original: string;

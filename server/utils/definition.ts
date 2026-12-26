@@ -5,13 +5,18 @@ export interface Location {
   offset?: number;
 }
 
-export interface CheatDefinition {
+export interface Effect {
+  name?: string;
+  value?: { location: Location; mode?: string; default?: number };
+  patch?: { location: Location; original: string; replacement: string };
+}
+
+export interface CheatDefinition extends Effect {
   id: string;
   name: string;
   description?: string;
   category?: string;
-  value?: { location: Location };
-  patch?: { location: Location; original: string; replacement: string };
+  additional?: Effect[];
 }
 
 export interface Definition {

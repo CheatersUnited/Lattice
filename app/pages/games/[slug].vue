@@ -18,11 +18,21 @@ function groupByCategory(cheats: Cheat[]): [string, Cheat[]][] {
   return [...grouped];
 }
 
+const { siteUrl } = useRuntimeConfig().public;
 useSeoMeta({
-  title: () => `${game.value.name} cheats`,
+  title: () => `${game.value.name} cheats and trainer`,
   ogTitle: () => `Free cheats for ${game.value.name}`,
+  ogImage: () => (game.value.artwork ? `${siteUrl}${game.value.artwork}/hero` : `${siteUrl}/preview.png`),
+  robots: () => (game.value.verified ? "index, follow" : "noindex"),
   description: () => `Free cheats for ${game.value.name} on Windows and Linux: ${game.value.packs[0]!.cheats.slice(0, 5).map((cheat) => cheat.name).join(", ")}.`,
 });
+useStructuredData(() => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Games", item: `${siteUrl}/games` },
+    { "@type": "ListItem", position: 2, name: game.value.name, item: `${siteUrl}/games/${game.value.slug}` },
+  ],
+}));
 </script>
 
 <template>
@@ -30,7 +40,7 @@ useSeoMeta({
     <header :class="{ pictured: game.artwork }">
       <div v-if="game.artwork" class="picture"><img :src="`${game.artwork}/hero`" alt="" /></div>
       <div class="page">
-        <h1>{{ game.name }}</h1>
+        <h1>{{ game.name }} <span class="topic">cheats</span></h1>
         <p>Open Hexolium and start the game. The cheats appear on their own.</p>
         <NuxtLink class="primary" to="/#download">Get Hexolium</NuxtLink>
       </div>
@@ -88,6 +98,10 @@ header {
   p {
     margin: 16px 0 24px;
   }
+}
+
+.topic {
+  color: $green;
 }
 
 .picture {

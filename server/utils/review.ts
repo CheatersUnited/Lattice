@@ -1,5 +1,5 @@
-import type { Change, PendingVersion, ReviewedCheat } from "#shared/types/catalog";
-import type { CheatDefinition, Definition, Location, PublishedPack } from "./definition";
+import type { Change, PendingVersion, ReviewedCheat, ReviewedEffect } from "#shared/types/catalog";
+import type { CheatDefinition, Definition, Effect, Location, PublishedPack } from "./definition";
 
 export interface SubmittedVersion {
   id: string;
@@ -11,6 +11,13 @@ export interface SubmittedVersion {
   definition: Definition;
 }
 
+const behaviors: Record<string, string> = {
+  freeze: "Holds",
+  atLeast: "Never below",
+  atMost: "Never above",
+  set: "Writes once",
+  add: "Adds once",
+};
 const emptyInstructions = /^(90\s*)+$/;
 
 export function describeVersion(version: SubmittedVersion, published: PublishedPack[]): PendingVersion {
@@ -33,16 +40,27 @@ export function describeVersion(version: SubmittedVersion, published: PublishedP
 }
 
 function describeCheat(cheat: CheatDefinition, approved: CheatDefinition[]): ReviewedCheat {
-  const location = (cheat.value ?? cheat.patch)!.location;
-  const replacement = cheat.patch?.replacement ?? "";
+  const effects = [cheat, ...(cheat.additional ?? [])].map(describeEffect);
   return {
     name: cheat.name,
     description: cheat.description ?? "",
     category: cheat.category || "General",
     change: compare(cheat, approved),
+    ownCode: effects.some((effect) => effect.ownCode),
+    fixed: effects.some((effect) => effect.fixed),
+    effects,
+  };
+}
+
+function describeEffect(effect: Effect): ReviewedEffect {
+  const location = (effect.value ?? effect.patch)!.location;
+  const replacement = effect.patch?.replacement ?? "";
+  return {
+    name: effect.name ?? "",
+    behavior: effect.value ? `${behaviors[effect.value.mode ?? ""] ?? effect.value.mode} ${effect.value.default ?? 0}` : "Changes code",
     place: describePlace(location),
     fixed: location.signature === undefined,
-    original: cheat.patch?.original ?? "",
+    original: effect.patch?.original ?? "",
     replacement,
     ownCode: replacement !== "" && !emptyInstructions.test(replacement),
   };
