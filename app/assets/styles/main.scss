@@ -161,7 +161,7 @@ h3 {
 }
 
 .warning {
-  color: $warning;
+  @include warning;
 }
 
 @media (prefers-reduced-motion: reduce) {
