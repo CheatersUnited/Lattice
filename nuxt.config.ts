@@ -1,7 +1,3 @@
-import { resolve } from "node:path";
-
-const hexoliumDirectory = resolve(process.env.HEXOLIUM_DIRECTORY ?? "../Hexolium");
-
 export default defineNuxtConfig({
   compatibilityDate: "2026-12-01",
   devtools: { enabled: false },
@@ -31,6 +27,5 @@ export default defineNuxtConfig({
     },
     "/review": { ssr: false, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },
   },
-  nitro: { serverAssets: [{ baseName: "cheats", dir: resolve(hexoliumDirectory, "cheats") }] },
   typescript: { strict: true },
 });

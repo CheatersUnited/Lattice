@@ -1,6 +1,6 @@
 import type { Game } from "#shared/types/catalog";
-import type { Definition, DonationProvider, PublishedPack } from "./definition";
-import { buildGames, includedCreator } from "./games";
+import type { DonationProvider, PublishedPack } from "./definition";
+import { buildGames } from "./games";
 
 const catalogAge = 60;
 const requestTimeout = 8000;
@@ -28,7 +28,7 @@ const loadCatalog = defineCachedFunction(
       complete = latest !== null;
     }
 
-    const packs = [...(await loadIncludedPacks()), ...(latest?.packs ?? [])];
+    const packs = latest?.packs ?? [];
     return { complete, packs, games: buildGames(packs, latest?.providers ?? []) };
   },
   { name: "catalog", getKey: () => "all", maxAge: catalogAge, swr: true },
@@ -36,20 +36,4 @@ const loadCatalog = defineCachedFunction(
 
 export function currentCatalog(): Promise<LoadedCatalog> {
   return loadCatalog();
-}
-
-async function loadIncludedPacks(): Promise<PublishedPack[]> {
-  const storage = useStorage("assets:cheats");
-  const names = (await storage.getKeys()).filter((name) => name.endsWith(".json"));
-  return Promise.all(
-    names.map(async (name) => ({
-      id: `included:${name}`,
-      version: 1,
-      verified: true,
-      updatedAt: null,
-      notes: "",
-      creator: { id: "included", name: includedCreator, donations: [] },
-      definition: (await storage.getItem<Definition>(name))!,
-    })),
-  );
 }

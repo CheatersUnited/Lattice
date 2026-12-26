@@ -70,7 +70,6 @@ useStructuredData(() => ({
         <p class="tested muted">
           Tested with {{ pack.builds.join(", ") }}.
           <template v-if="pack.updatedAt">Last updated on {{ formatDate(pack.updatedAt) }}.</template>
-          <template v-else>Included with Hexolium.</template>
         </p>
       </section>
     </div>

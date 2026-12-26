@@ -14,7 +14,7 @@ Lattice is developed by CheatersUnited. It presents [Hexolium](https://github.co
 
 ## Development
 
-Lattice requires Node.js 24 and pnpm. The [Hexolium](https://github.com/CheatersUnited/Hexolium) repository has to be located next to this one, because the cheats that are included with Hexolium are added during the build. Set `HEXOLIUM_DIRECTORY` to use another location.
+Lattice requires Node.js 24 and pnpm.
 
 | Command | Purpose |
 | --- | --- |

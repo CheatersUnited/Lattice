@@ -1,8 +1,6 @@
 import type { Creator, CreatorProfile, Donation, Game, GameSummary, Pack } from "#shared/types/catalog";
 import type { DonationProvider, PublishedPack } from "./definition";
 
-export const includedCreator = "CheatersUnited";
-
 const handlePattern = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/;
 
 export function toSlug(name: string): string {
@@ -106,7 +104,6 @@ function createPack(pack: PublishedPack, providers: DonationProvider[]): Pack {
   return {
     id: pack.id,
     creator: { name: pack.creator.name, donations: createDonations(pack, providers) },
-    included: pack.id.startsWith("included:"),
     linuxOnly: !pack.definition.game.executable.toLowerCase().endsWith(".exe"),
     verified: pack.verified,
     updatedAt: pack.updatedAt,
